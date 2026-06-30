@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: flamboyant-pike-3bda22273b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-a03ebf-coll-d943c6bc06234d21807425d940d03fa0/ # e.g. /infallible-naveen-... flamboyant-pike-3bda22273b/
+  scaleTargetRef:
+    name: flamboyant-pike-3bda22273b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: flamboyant-pike-3bda22273b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

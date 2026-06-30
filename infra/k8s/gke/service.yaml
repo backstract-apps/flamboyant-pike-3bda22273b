@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flamboyant-pike-3bda22273b-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: flamboyant-pike-3bda22273b
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort
